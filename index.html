@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Roblox Dev Application</title>
+
+  <style>
+    body{
+      margin:0;
+      font-family: Arial;
+      background:#0f0f1a;
+      color:white;
+    }
+
+    .container{
+      max-width:700px;
+      margin:auto;
+      padding:20px;
+    }
+
+    h2{
+      text-align:center;
+      color:#a855f7;
+    }
+
+    .box{
+      background:#161629;
+      padding:20px;
+      border-radius:12px;
+      box-shadow:0 0 10px rgba(168,85,247,0.2);
+    }
+
+    h3{
+      border-left:4px solid #a855f7;
+      padding-left:10px;
+    }
+
+    input, textarea{
+      width:100%;
+      padding:12px;
+      margin-top:8px;
+      margin-bottom:15px;
+      border-radius:8px;
+      border:none;
+      outline:none;
+      background:#1c1c2e;
+      color:white;
+    }
+
+    textarea{ resize:none; }
+
+    button{
+      width:100%;
+      padding:15px;
+      background:#a855f7;
+      border:none;
+      border-radius:10px;
+      color:white;
+      font-size:16px;
+      cursor:pointer;
+    }
+
+    button:hover{
+      background:#7c3aed;
+    }
+
+    #msg{
+      text-align:center;
+      margin-top:10px;
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>Roblox Developer Application</h2>
+
+<div class="box">
+
+<h3>Basic Info</h3>
+
+<input id="username" placeholder="Roblox Username">
+<input id="discord" placeholder="Discord Username">
+<input id="age" placeholder="Age">
+<input id="location" placeholder="Timezone / Country">
+
+<h3>Role</h3>
+<input id="role" placeholder="UI / Scripter / Builder / etc">
+
+<h3>Experience</h3>
+<textarea id="experience" placeholder="Your experience"></textarea>
+<textarea id="portfolio" placeholder="Portfolio / links"></textarea>
+
+<h3>Final Questions</h3>
+<textarea id="why" placeholder="Why join us?"></textarea>
+<textarea id="fit" placeholder="Why you?"></textarea>
+<textarea id="hours" placeholder="Hours per week"></textarea>
+<textarea id="extra" placeholder="Anything else"></textarea>
+
+<button onclick="submitForm()">Submit</button>
+
+<p id="msg"></p>
+
+</div>
+</div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+import { getFirestore, collection, addDoc } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyCofK31NPGafZNzFD8NIirF1DiZp9cUQIk",
+  authDomain: "limuan-beta.firebaseapp.com",
+  projectId: "limuan-beta",
+  storageBucket: "limuan-beta.firebasestorage.app",
+  messagingSenderId: "984703535667",
+  appId: "1:984703535667:web:624193ab41baede90a3146"
+};
+
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+
+window.submitForm = async function(){
+
+  try {
+    await addDoc(collection(db,"applications"),{
+      username:username.value,
+      discord:discord.value,
+      age:age.value,
+      location:location.value,
+      role:role.value,
+      experience:experience.value,
+      portfolio:portfolio.value,
+      why:why.value,
+      fit:fit.value,
+      hours:hours.value,
+      extra:extra.value,
+      time:new Date()
+    });
+
+    msg.innerText = "✅ Sent Successfully!";
+  } catch(e){
+    msg.innerText = "❌ Error sending data";
+  }
+}
+</script>
+
+</body>
+</html>
