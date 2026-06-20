@@ -1,20 +1,21 @@
 <!DOCTYPE html>
 <html>
 <head>
+  <meta charset="UTF-8">
   <title>Roblox Dev Application</title>
 
   <style>
     body{
       margin:0;
       font-family: Arial;
-      background: #0f0f1a;
-      color: white;
+      background:#0f0f1a;
+      color:white;
     }
 
     .container{
-      max-width: 700px;
-      margin: auto;
-      padding: 20px;
+      max-width:700px;
+      margin:auto;
+      padding:20px;
     }
 
     h2{
@@ -22,10 +23,16 @@
       color:#a855f7;
     }
 
+    .box{
+      background:#161629;
+      padding:20px;
+      border-radius:12px;
+      box-shadow:0 0 10px rgba(168,85,247,0.2);
+    }
+
     h3{
-      border-left: 4px solid #a855f7;
+      border-left:4px solid #a855f7;
       padding-left:10px;
-      margin-top:30px;
     }
 
     input, textarea{
@@ -40,9 +47,7 @@
       color:white;
     }
 
-    textarea{
-      resize:none;
-    }
+    textarea{ resize:none; }
 
     button{
       width:100%;
@@ -53,26 +58,18 @@
       color:white;
       font-size:16px;
       cursor:pointer;
-      transition:0.3s;
     }
 
     button:hover{
       background:#7c3aed;
     }
 
-    .card{
-      background:#161629;
-      padding:20px;
-      border-radius:12px;
-      margin-top:20px;
-      box-shadow: 0 0 10px rgba(168,85,247,0.2);
-    }
-
-    p{
-      color:#cfcfcf;
+    #msg{
+      text-align:center;
+      margin-top:10px;
+      white-space: pre-wrap;
     }
   </style>
-
 </head>
 
 <body>
@@ -81,38 +78,29 @@
 
 <h2>Roblox Developer Application</h2>
 
-<div class="card">
+<div class="box">
 
-<h3>Basic Information</h3>
+<h3>Basic Info</h3>
 
 <input id="username" placeholder="Roblox Username">
 <input id="discord" placeholder="Discord Username">
 <input id="age" placeholder="Age">
 <input id="location" placeholder="Timezone / Country">
 
-<hr>
+<h3>Role</h3>
+<input id="role" placeholder="UI / Scripter / Builder / etc">
 
 <h3>Experience</h3>
-
-<input id="role" placeholder="What role are you applying for? (UI, Scripter, Builder, etc)">
-
-<textarea id="experience" placeholder="How long have you been developing on Roblox?" rows="3"></textarea>
-
-<textarea id="portfolio" placeholder="Portfolio or previous work (links/screenshots)" rows="3"></textarea>
-
-<hr>
+<textarea id="experience" placeholder="Your experience"></textarea>
+<textarea id="portfolio" placeholder="Portfolio / links"></textarea>
 
 <h3>Final Questions</h3>
+<textarea id="why" placeholder="Why join us?"></textarea>
+<textarea id="fit" placeholder="Why you?"></textarea>
+<textarea id="hours" placeholder="Hours per week"></textarea>
+<textarea id="extra" placeholder="Anything else"></textarea>
 
-<textarea id="why" placeholder="Why do you want to join our development team?" rows="3"></textarea>
-
-<textarea id="fit" placeholder="What makes you a good fit for this role?" rows="3"></textarea>
-
-<textarea id="hours" placeholder="How many hours can you contribute each week?" rows="2"></textarea>
-
-<textarea id="extra" placeholder="Anything else you'd like us to know?" rows="3"></textarea>
-
-<button onclick="submitForm()">Submit Application</button>
+<button onclick="submitForm()">Submit</button>
 
 <p id="msg"></p>
 
@@ -135,10 +123,12 @@ const firebaseConfig = {
 const app = initializeApp(firebaseConfig);
 const db = getFirestore(app);
 
-window.submitForm = async function () {
+window.submitForm = async function(){
+
+  msg.innerText = "Sending... ⏳";
 
   try {
-    await addDoc(collection(db, "applications"), {
+    await addDoc(collection(db,"applications"),{
       username: document.getElementById("username").value,
       discord: document.getElementById("discord").value,
       age: document.getElementById("age").value,
@@ -153,12 +143,15 @@ window.submitForm = async function () {
       time: new Date()
     });
 
-    document.getElementById("msg").innerText = "✅ Application Sent Successfully!";
-  } catch (e) {
-    document.getElementById("msg").innerText = "❌ Error sending application";
+    msg.innerText = "✅ Application Sent Successfully!";
+  }
+
+  catch(e){
+    console.log(e);
+    msg.innerText = "❌ ERROR:\n" + e.message;
   }
 }
 </script>
 
 </body>
-</html>
+  </html>
